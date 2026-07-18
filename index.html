@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="12導程心電圖教學訓練平台 — 涵蓋導程黏貼練習、STEMI/VT/緩脈心電圖判讀、互動測驗與圖形上傳分析，專為急救教學者設計。">
+  <title>12導程心電圖教學平台 | ECG Training</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=34">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#080D1A">
+</head>
+<body>
+
+  <!-- ECG 動態背景 -->
+  <canvas id="ecg-bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- 頁首 -->
+  <header class="site-header">
+    <a class="site-logo" href="#">
+      <span class="logo-icon">❤️</span>
+      <h1>12導程心電圖教學平台</h1>
+    </a>
+    <span class="header-badge">ACLS 2025</span>
+  </header>
+
+  <!-- Tab 導覽列 -->
+  <nav class="tab-nav" role="tablist" aria-label="教學模組導覽">
+    <button class="tab-btn active" role="tab" aria-selected="true"  data-tab="overview" id="tab-btn-overview">
+      <span class="tab-icon">📋</span> 教學總覽
+    </button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="lead" id="tab-btn-lead">
+      <span class="tab-icon">🫀</span> 黏貼練習
+    </button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="practice" id="tab-btn-practice">
+        <span class="tab-icon">⚡</span> 心律判讀
+      </button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="basics" id="tab-btn-basics">
+      <span class="tab-icon">📚</span> 基礎課程
+    </button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="acls" id="tab-btn-acls">
+      <span class="tab-icon">🚑</span> ACLS 處置
+    </button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="upload" id="tab-btn-upload">
+      <span class="tab-icon">📤</span> 上傳分析
+    </button>
+  </nav>
+
+  <main class="site-main">
+
+    <!-- ══════════════════════════════════════════
+         模組一：教學總覽
+    ══════════════════════════════════════════ -->
+    <section id="panel-overview" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-overview">
+      <div class="section-header">
+        <span class="section-eyebrow">PREHOSPITAL ECG EDUCATION</span>
+        <h2>12 導程心電圖訓練中心</h2>
+        <p>從電極定位、波形判讀到臨床決策，依學習路徑完成互動訓練</p>
+      </div>
+
+      <!-- 可操作學習模組 -->
+      <div class="module-launch-grid" aria-label="學習模組">
+        <button class="module-launch-card primary" type="button" data-open-tab="lead">
+          <span class="module-step">MODULE 01</span>
+          <span class="module-icon" aria-hidden="true">V1</span>
+          <span class="module-content">
+            <strong>電極定位實作</strong>
+            <span>拖曳 RA、LA、RL、LL 與 V1–V6，建立正確的 12 導程基礎。</span>
+          </span>
+          <span class="module-action">開始練習 <span aria-hidden="true">→</span></span>
+        </button>
+        <button class="module-launch-card" type="button" data-open-tab="practice">
+          <span class="module-step">MODULE 02</span>
+          <span class="module-icon waveform" aria-hidden="true">⌁</span>
+          <span class="module-content">
+            <strong>危急心律判讀</strong>
+            <span>辨識 AF／AFL、PSVT、VT／TdP、各級 AVB、VF、緩脈與 PEA 臨床情境。</span>
+          </span>
+          <span class="module-action">進入監測 <span aria-hidden="true">→</span></span>
+        </button>
+        <button class="module-launch-card" type="button" data-open-tab="basics">
+          <span class="module-step">MODULE 03</span>
+          <span class="module-icon" aria-hidden="true">ECG</span>
+          <span class="module-content">
+            <strong>基礎判讀課程</strong>
+            <span>依心率、心律、P 波、PR、QRS、ST 與 T 波建立固定判讀順序。</span>
+          </span>
+          <span class="module-action">開啟課程 <span aria-hidden="true">→</span></span>
+        </button>
+        <button class="module-launch-card wide" type="button" data-open-tab="upload">
+          <span class="module-step">CASE REVIEW</span>
+          <span class="module-icon" aria-hidden="true">ST</span>
+          <span class="module-content">
+            <strong>AI STEMI 教學初篩</strong>
+            <span>上傳完整 12 導程心電圖，由 AI 檢查影像品質與疑似相鄰導程 ST 段抬高。</span>
+          </span>
+          <span class="module-action">開始初篩 <span aria-hidden="true">→</span></span>
+        </button>
+      </div>
+
+      <!-- 三大學習重點 -->
+      <div class="card learning-path-card">
+        <div class="card-title"><span class="title-marker" aria-hidden="true"></span> 建議學習路徑</div>
+        <div class="card-body">
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:0.75rem;">
+            <li style="display:flex;gap:0.75rem;align-items:flex-start;">
+              <span style="color:var(--ecg-green);font-size:1.1rem;flex-shrink:0;">①</span>
+              <div>
+                <strong style="color:var(--text-primary);">導程電極正確黏貼</strong><br>
+                <span style="font-size:0.83rem;">四肢導程（RA/LA/RL/LL）+ 胸前六導（V1–V6）共 10 個電極，位置正確是判讀品質的基礎。</span>
+              </div>
+            </li>
+            <li style="display:flex;gap:0.75rem;align-items:flex-start;">
+              <span style="color:var(--ecg-blue);font-size:1.1rem;flex-shrink:0;">②</span>
+              <div>
+                <strong style="color:var(--text-primary);">系統化判讀步驟</strong><br>
+                <span style="font-size:0.83rem;">心率 → 心律 → P波 → PR間期 → QRS寬度 → ST段 → T波，依序判讀不遺漏。</span>
+              </div>
+            </li>
+            <li style="display:flex;gap:0.75rem;align-items:flex-start;">
+              <span style="color:var(--ecg-yellow);font-size:1.1rem;flex-shrink:0;">③</span>
+              <div>
+                <strong style="color:var(--text-primary);">危急心律辨識</strong><br>
+                <span style="font-size:0.83rem;">STEMI（心肌梗塞）、VT（心室頻脈）、VF（心室顫動）是院前最重要的危急心律，需快速識別並啟動流程。</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ACLS 2025 流程圖 -->
+      <div class="card">
+        <div class="card-title"><span class="icon">🗂️</span> ACLS 2025 快速查閱流程圖</div>
+        <div class="card-body" style="margin-bottom:0.75rem;">點擊圖片可放大查看</div>
+        <div class="flowchart-grid">
+          <a class="flowchart-card" href="參考資料/2025流程01.jpg" target="_blank" rel="noopener">
+            <img src="參考資料/2025流程01.jpg" alt="ACLS 2025 流程圖 01" loading="lazy">
+            <div class="flowchart-card-label">流程圖 01</div>
+          </a>
+          <a class="flowchart-card" href="參考資料/2025流程02.jpg" target="_blank" rel="noopener">
+            <img src="參考資料/2025流程02.jpg" alt="ACLS 2025 流程圖 02" loading="lazy">
+            <div class="flowchart-card-label">流程圖 02</div>
+          </a>
+          <a class="flowchart-card" href="參考資料/2025流程03.jpg" target="_blank" rel="noopener">
+            <img src="參考資料/2025流程03.jpg" alt="ACLS 2025 流程圖 03" loading="lazy">
+            <div class="flowchart-card-label">流程圖 03</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         模組二：12導程黏貼練習
+    ══════════════════════════════════════════ -->
+    <section id="panel-lead" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-lead">
+      <div class="section-header">
+        <h2>🫀 12導程黏貼練習</h2>
+        <p>拖曳電極標籤至正確位置，完成後顯示答案確認</p>
+      </div>
+
+      <div class="card">
+        <div class="challenge-toolbar" aria-label="貼片挑戰個案選擇">
+          <div>
+            <span class="challenge-kicker">PATIENT VARIATION LAB</span>
+            <h3 id="challenge-subject-name">基礎模式｜CPR 安妮</h3>
+            <p id="challenge-subject-tip">先找胸骨角與肋間，再定位 V1、V2 與 V4。</p>
+            <div class="challenge-status-row">
+              <span id="challenge-scope" class="challenge-status-pill">10 電極示範</span>
+              <span id="challenge-progress" class="challenge-status-pill">基礎練習</span>
+            </div>
+          </div>
+          <label class="challenge-select-label">練習個案
+            <select id="challenge-subject-select">
+              <option value="annie">基礎｜CPR 安妮</option>
+              <option value="limb-standard">標準｜RA・LA・RL・LL 肢端定位</option>
+              <option value="fit-man">01 成年精壯男性</option>
+              <option value="obese-older-man">02 老年肥胖男性</option>
+              <option value="frail-older-man">03 老年瘦弱男性</option>
+              <option value="hairy-man">04 中年多毛男性</option>
+              <option value="black-man">05 黑人男性</option>
+              <option value="white-man">06 白人男性</option>
+              <option value="obese-woman">07 中年肥胖女性</option>
+              <option value="frail-woman">08 老年瘦弱女性</option>
+            </select>
+          </label>
+        </div>
+        <div class="lead-layout">
+          <!-- 左：人體模型 + 拖曳區 -->
+          <div>
+            <div class="lead-canvas-wrap">
+              <img src="ＣＰＲ安尼.png" alt="CPR 安妮人體模型正面圖" class="torso-img" id="torso-img">
+              <div id="lead-drop-zone" aria-label="電極拖曳目標區"></div>
+            </div>
+            <div class="lead-controls">
+              <button class="btn btn-primary" id="check-lead-btn">🔍 檢查黏貼位置</button>
+              <button class="btn btn-secondary" id="reset-lead-btn">🔄 重置</button>
+              <button class="btn btn-secondary" id="next-subject-btn">下一位個案 →</button>
+            </div>
+            <div id="lead-feedback" style="margin-top:0.75rem;font-size:0.82rem;color:var(--ecg-green);display:none;"></div>
+          </div>
+
+          <!-- 右：導程說明 -->
+          <div>
+            <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:0.6rem;letter-spacing:0.04em;">🔴 四肢導程 &nbsp; 🔵 胸前導程</p>
+            <ul class="lead-info-list" id="lead-info-list">
+              <li class="lead-info-item" style="border-left-color:var(--ecg-red);">
+                <span class="lead-badge limb">RA</span>
+                <span><strong>右臂（Right Arm）</strong>：標準診斷 ECG 應置於右臂、肩部遠端且左右對稱；胸前軀幹位置屬改良式放置</span>
+              </li>
+              <li class="lead-info-item" style="border-left-color:var(--ecg-red);">
+                <span class="lead-badge limb">LA</span>
+                <span><strong>左臂（Left Arm）</strong>：標準診斷 ECG 應置於左臂、肩部遠端且左右對稱；胸前軀幹位置屬改良式放置</span>
+              </li>
+              <li class="lead-info-item" style="border-left-color:var(--ecg-red);">
+                <span class="lead-badge limb">RL</span>
+                <span><strong>右腳（Right Leg）</strong>：右腿、髖部遠端（接地電極）；右下腹屬改良式放置</span>
+              </li>
+              <li class="lead-info-item" style="border-left-color:var(--ecg-red);">
+                <span class="lead-badge limb">LL</span>
+                <span><strong>左腳（Left Leg）</strong>：左腿、髖部遠端且與右側對稱；左下腹屬改良式放置</span>
+              </li>
+              <li class="lead-info-item" style="border-left-color:var(--ecg-blue);">
+                <span class="lead-badge chest">V1</span>
+                <span>胸骨<strong>右</strong>緣第 4 肋間</span>
+              </li>
+              <li class="lead-info-item" style="border-left-color:var(--ecg-blue);">
+                <span class="lead-badge chest">V2</span>
+                <span>胸骨<strong>左</strong>緣第 4 肋間</span>
+              </li>
+              <li class="lead-info-item" style="border-left-color:var(--ecg-blue);">
+                <span class="lead-badge chest">V3</span>
+                <span>V2 與 V4 連線中點</span>
+              </li>
+              <li class="lead-info-item" style="border-left-color:var(--ecg-blue);">
+                <span class="lead-badge chest">V4</span>
+                <span>左鎖骨中線第 5 肋間</span>
+              </li>
+              <li class="lead-info-item" style="border-left-color:var(--ecg-blue);">
+                <span class="lead-badge chest">V5</span>
+                <span>左前腋線，V4 水平延伸</span>
+              </li>
+              <li class="lead-info-item" style="border-left-color:var(--ecg-blue);">
+                <span class="lead-badge chest">V6</span>
+                <span>左腋中線，V4 水平延伸</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 實拍教學示範 -->
+      <div class="card">
+        <div class="card-title"><span class="icon">📸</span> 教學實拍示範（點擊放大）</div>
+        <div class="card-body">點選下方圖卡，先在觀察框進行案例練習；點擊觀察框內的大圖可進一步放大。</div>
+        <div class="gallery-practice-viewer" id="gallery-practice-viewer" aria-live="polite">
+          <div class="gallery-practice-stage" id="gallery-practice-stage" aria-label="多案例比較區">
+            <div class="gallery-practice-selection" id="gallery-practice-selection"></div>
+            <span class="gallery-practice-placeholder" id="gallery-practice-placeholder">
+              <span class="practice-placeholder-icon" aria-hidden="true">ECG</span>
+              <strong>多案例比較區</strong>
+              <span>可從下方選擇多張圖卡進行比較</span>
+            </span>
+          </div>
+          <div class="gallery-practice-meta">
+            <span class="viewer-status"><span aria-hidden="true"></span> CASE REVIEW</span>
+            <span id="gallery-practice-caption">已選擇 0 張案例</span>
+            <span class="viewer-hint">再次點選下方圖卡可取消</span>
+          </div>
+        </div>
+        <div class="photo-gallery" id="photo-gallery">
+          <!-- 由 JS 動態插入圖片 -->
+        </div>
+        <div class="gallery-load-more-wrap" id="gallery-load-more-wrap">
+          <button class="btn btn-secondary" id="load-more-photos-btn" style="margin-top: 1rem;">📂 載入更多教學圖卡（剩餘 38 張）</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         模組二：心律判讀練習
+    ══════════════════════════════════════════ -->
+    <section id="panel-practice" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-practice">
+      <div class="section-header">
+        <h2>⚡ 心律判讀練習</h2>
+        <p>觀察動態心電圖波形，辨識心律類型。學習模式顯示提示，挑戰模式測試你的判讀能力。</p>
+      </div>
+
+      <!-- 模式選擇列 -->
+      <div class="practice-mode-bar">
+        <button class="btn btn-primary active-mode" id="practice-mode-learn">📖 學習模式</button>
+        <button class="btn btn-secondary" id="practice-mode-challenge">🧩 挑戰模式</button>
+        <span id="practice-score-display" style="margin-left:auto;color:var(--ecg-green);font-weight:700;font-size:0.9rem;"></span>
+      </div>
+
+      <!-- 心律選擇器（學習模式）-->
+      <div id="practice-rhythm-selector" class="practice-rhythm-selector">
+        <button class="rhythm-btn active" data-rhythm="nsr">🟢 正常竇性心律</button>
+        <button class="rhythm-btn" data-rhythm="svt">🟡 規則窄 QRS 頻脈 SVT</button>
+        <button class="rhythm-btn" data-rhythm="psvt">🟨 陣發性上心室頻脈 PSVT</button>
+        <button class="rhythm-btn" data-rhythm="af">🔵 心房顫動 AF</button>
+        <button class="rhythm-btn" data-rhythm="afl">🔷 心房撲動 AFL</button>
+        <button class="rhythm-btn" data-rhythm="vt">🔴 心室頻脈 VT</button>
+        <button class="rhythm-btn" data-rhythm="tdp">🩷 尖端扭轉型心室頻脈 TdP</button>
+        <button class="rhythm-btn" data-rhythm="vf">⚫ 心室顫動 VF</button>
+        <button class="rhythm-btn" data-rhythm="sb">🩵 竇性心搏過緩</button>
+        <button class="rhythm-btn" data-rhythm="avb1">🟤 一度 AVB</button>
+        <button class="rhythm-btn" data-rhythm="avb2m1">🟠 二度Ⅰ型 AVB</button>
+        <button class="rhythm-btn" data-rhythm="avb2m2">🟧 二度Ⅱ型 AVB</button>
+        <button class="rhythm-btn" data-rhythm="avb3">🟠 三度房室傳導阻滯</button>
+        <button class="rhythm-btn" data-rhythm="pea">🟣 PEA 臨床情境</button>
+      </div>
+
+      <!-- ECG 波形畫布 -->
+      <div class="practice-canvas-wrap">
+        <div class="practice-grid-label">Lead II｜單導程教學示意</div>
+        <canvas id="practice-ecg-canvas" aria-label="心律練習動態心電圖" role="img"></canvas>
+        <div class="practice-rate-bar">
+          <span id="practice-rate-display">❤️ -- bpm</span>
+          <span id="practice-rhythm-display"></span>
+        </div>
+      </div>
+
+      <!-- 學習模式：臨床說明卡 -->
+      <div id="practice-info-card" class="practice-info-card">
+        <div id="practice-info-title" class="practice-info-title"></div>
+        <ul id="practice-info-list" class="criteria-list"></ul>
+        <div id="practice-info-action" class="alert-box" style="margin-top:0.75rem;"></div>
+      </div>
+
+      <!-- 挑戰模式：答題區 -->
+      <div id="practice-challenge-area" class="practice-challenge-area" style="display:none;">
+        <p id="practice-challenge-q" style="font-size:0.95rem;font-weight:600;color:var(--text-primary);margin-bottom:0.75rem;">這是哪一種心律？</p>
+        <div id="practice-challenge-choices" class="quiz-choices" style="max-width:520px;"></div>
+        <div id="practice-challenge-result" style="margin-top:0.75rem;font-size:0.88rem;"></div>
+        <button class="btn btn-primary" id="practice-challenge-next" style="margin-top:1rem;display:none;">下一題 →</button>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         模組三：心電圖基礎課程
+    ══════════════════════════════════════════ -->
+    <section id="panel-basics" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-basics">
+      <div class="section-header">
+        <h2>📚 心電圖基礎課程</h2>
+        <p>選擇心律類型，查看辨識要點與參考圖</p>
+      </div>
+
+      <div class="card">
+        <!-- 子主題心律選單 -->
+        <div class="basics-tabs" role="tablist" style="display: flex; gap: 0.4rem; overflow-x: auto; padding-bottom: 0.5rem; scrollbar-width: none; -webkit-overflow-scrolling: touch;">
+          <button class="basics-tab-btn active" data-basics="nsr" role="tab">🟢 NSR 正常竇性</button>
+          <button class="basics-tab-btn" data-basics="stemi" role="tab">🔴 STEMI 心梗</button>
+          <button class="basics-tab-btn" data-basics="svt" role="tab">🟡 SVT 規則窄 QRS 頻脈</button>
+          <button class="basics-tab-btn" data-basics="psvt" role="tab">🟨 PSVT 陣發性上心室頻脈</button>
+          <button class="basics-tab-btn" data-basics="af" role="tab">🔵 AF 心房顫動</button>
+          <button class="basics-tab-btn" data-basics="afl" role="tab">🔷 AFL 心房撲動</button>
+          <button class="basics-tab-btn" data-basics="vt" role="tab">🟡 VT 心室頻脈</button>
+          <button class="basics-tab-btn" data-basics="tdp" role="tab">🩷 TdP 尖端扭轉</button>
+          <button class="basics-tab-btn" data-basics="vf" role="tab">⚫ VF 心室顫動</button>
+          <button class="basics-tab-btn" data-basics="sb" role="tab">🩵 SB 竇性緩脈</button>
+          <button class="basics-tab-btn" data-basics="avb1" role="tab">🟤 AVB1 一度阻滯</button>
+          <button class="basics-tab-btn" data-basics="avb2m1" role="tab">🟠 AVB2-I Wenckebach</button>
+          <button class="basics-tab-btn" data-basics="avb2m2" role="tab">🟧 AVB2-II Mobitz II</button>
+          <button class="basics-tab-btn" data-basics="avb3" role="tab">🟠 AVB3 三度阻滯</button>
+          <button class="basics-tab-btn" data-basics="pea" role="tab">🟣 PEA 臨床情境</button>
+        </div>
+
+        <!-- 課程雙欄內容區 -->
+        <div class="basics-content-wrap" id="basics-content-wrap">
+          <!-- 左側：生理監視器 -->
+          <div class="basics-monitor-card">
+            <div class="monitor-header">
+              <span class="monitor-lead">Lead II</span>
+              <span class="monitor-rate" id="basics-monitor-rate">❤️ 75 bpm</span>
+            </div>
+            <div class="monitor-canvas-wrap">
+              <canvas id="basics-ecg-canvas" aria-label="心電圖教學動態波形"></canvas>
+            </div>
+            <div class="monitor-footer">
+              <span id="basics-monitor-label">正常竇性心律 (NSR)</span>
+              <small>單導程形態示意，臨床診斷仍須結合完整 12 導程與病人狀況</small>
+            </div>
+          </div>
+
+          <!-- 右側：判讀要點與處置 -->
+          <div class="basics-details-card">
+            <h3 id="basics-info-title">🟢 正常竇性心律</h3>
+            <div class="basics-section">
+              <h4 style="color: var(--ecg-blue); font-size: 0.88rem; margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.3rem;">📋 診斷標準</h4>
+              <ul class="criteria-list" id="basics-info-list" style="margin-left: 0.5rem;">
+                <!-- 由 JS 動態插入 -->
+              </ul>
+            </div>
+            <div class="basics-section" style="margin-top: 1rem;">
+              <h4 style="color: var(--ecg-red); font-size: 0.88rem; margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.3rem;">🚨 ACLS 2025 急救處置指引</h4>
+              <div class="alert-box" id="basics-info-action" style="margin-top: 0.25rem;">
+                <!-- 由 JS 動態插入 -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 判讀步驟提醒 -->
+      <div class="card">
+        <div class="card-title"><span class="icon">📐</span> 系統化判讀 7 步驟</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.6rem;margin-top:0.25rem;">
+          <div style="background:rgba(0,255,136,0.06);border:1px solid rgba(0,255,136,0.2);border-radius:8px;padding:0.6rem 0.8rem;font-size:0.82rem;">
+            <div style="color:var(--ecg-green);font-weight:700;margin-bottom:0.2rem;">Step 1</div>
+            <div style="color:var(--text-secondary);">心率（Rate）</div>
+          </div>
+          <div style="background:rgba(0,207,255,0.06);border:1px solid rgba(0,207,255,0.2);border-radius:8px;padding:0.6rem 0.8rem;font-size:0.82rem;">
+            <div style="color:var(--ecg-blue);font-weight:700;margin-bottom:0.2rem;">Step 2</div>
+            <div style="color:var(--text-secondary);">節律（Rhythm）</div>
+          </div>
+          <div style="background:rgba(255,209,102,0.06);border:1px solid rgba(255,209,102,0.2);border-radius:8px;padding:0.6rem 0.8rem;font-size:0.82rem;">
+            <div style="color:var(--ecg-yellow);font-weight:700;margin-bottom:0.2rem;">Step 3</div>
+            <div style="color:var(--text-secondary);">P 波（P wave）</div>
+          </div>
+          <div style="background:rgba(0,255,136,0.06);border:1px solid rgba(0,255,136,0.2);border-radius:8px;padding:0.6rem 0.8rem;font-size:0.82rem;">
+            <div style="color:var(--ecg-green);font-weight:700;margin-bottom:0.2rem;">Step 4</div>
+            <div style="color:var(--text-secondary);">PR 間期</div>
+          </div>
+          <div style="background:rgba(0,207,255,0.06);border:1px solid rgba(0,207,255,0.2);border-radius:8px;padding:0.6rem 0.8rem;font-size:0.82rem;">
+            <div style="color:var(--ecg-blue);font-weight:700;margin-bottom:0.2rem;">Step 5</div>
+            <div style="color:var(--text-secondary);">QRS 寬度</div>
+          </div>
+          <div style="background:rgba(255,78,106,0.06);border:1px solid rgba(255,78,106,0.2);border-radius:8px;padding:0.6rem 0.8rem;font-size:0.82rem;">
+            <div style="color:var(--ecg-red);font-weight:700;margin-bottom:0.2rem;">Step 6</div>
+            <div style="color:var(--text-secondary);">ST 段</div>
+          </div>
+          <div style="background:rgba(255,209,102,0.06);border:1px solid rgba(255,209,102,0.2);border-radius:8px;padding:0.6rem 0.8rem;font-size:0.82rem;">
+            <div style="color:var(--ecg-yellow);font-weight:700;margin-bottom:0.2rem;">Step 7</div>
+            <div style="color:var(--text-secondary);">T 波形態</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         ACLS 心律處置快速查閱
+    ══════════════════════════════════════════ -->
+    <section id="panel-acls" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-acls">
+      <div class="section-header">
+        <h2>🚑 ACLS 心律處置快速查閱</h2>
+        <p>先看病人、確認脈搏與灌流，再依頻率、QRS 寬度及穩定性選擇流程</p>
+      </div>
+
+      <div class="acls-safety-banner">
+        <strong>教學安全原則</strong>
+        <span>波形名稱不能單獨決定處置。先確認反應、呼吸與中央脈搏；本頁供受訓人員複習，實際執行須依 ACLS 訓練、設備建議、在地流程與醫囑。</span>
+      </div>
+
+      <div class="acls-gate-grid" aria-label="ACLS 初始分類">
+        <article class="acls-gate danger"><b>① 無脈搏</b><span>VF／無脈 VT：CPR＋去顫<br>PEA／Asystole：CPR＋Epinephrine，不去顫</span></article>
+        <article class="acls-gate warning"><b>② 有脈且不穩定</b><span>低血壓、急性意識改變、休克、缺血性胸痛或急性心衰竭</span></article>
+        <article class="acls-gate"><b>③ 有脈且穩定</b><span>判斷窄／寬 QRS、規則／不規則，取得 12 導程並治療原因</span></article>
+        <article class="acls-gate calm"><b>④ 心率是否造成症狀</b><span>頻脈通常 ≥150/min；緩脈通常 &lt;50/min，但必須結合臨床狀況</span></article>
+      </div>
+
+      <div class="acls-two-column">
+        <article class="acls-algorithm tachy">
+          <div class="acls-card-title"><span>⚡</span><div><h3>有脈頻脈流程</h3><small>Adult Tachyarrhythmia With a Pulse</small></div></div>
+          <ol class="acls-steps">
+            <li><b>初始支持：</b>維持呼吸道、必要時協助呼吸；僅低血氧時給氧；監測 ECG、血壓、SpO₂，建立 IV 並盡可能取得 12 導程。</li>
+            <li><b>判斷是否不穩定：</b>低血壓、急性意識改變、休克、缺血性胸部不適或急性心衰竭。</li>
+            <li><b>不穩定：</b>立即同步整流，情況允許時鎮靜。規則窄 QRS 可考慮 Adenosine；能量依設備及 2025 指引，未知時使用最大設定。</li>
+            <li><b>穩定：</b>依 QRS 是否 ≥0.12 秒，以及節律是否規則分類。</li>
+          </ol>
+          <div class="acls-branch-grid">
+            <div><b>規則窄 QRS</b><span>迷走刺激 → Adenosine 6 mg 快速 IV push＋沖管；需要時第二劑 12 mg。可依節律考慮 β 阻斷劑或鈣離子阻斷劑。</span></div>
+            <div><b>穩定寬 QRS</b><span>僅規則單形性時考慮 Adenosine；考慮抗心律不整輸注及專家會診。切勿對不規則多形性寬 QRS 使用同步模式。</span></div>
+          </div>
+          <details class="acls-dose"><summary>穩定寬 QRS 常用輸注劑量</summary><p><b>Procainamide：</b>20–50 mg/min，直到心律抑制、低血壓、QRS 增寬 &gt;50% 或總量 17 mg/kg；維持 1–4 mg/min。QT 延長或心衰竭避免使用。</p><p><b>Amiodarone：</b>150 mg／10 分鐘；VT 復發可重複，之後前 6 小時 1 mg/min。</p></details>
+        </article>
+
+        <article class="acls-algorithm brady">
+          <div class="acls-card-title"><span>🫀</span><div><h3>有脈緩脈流程</h3><small>Adult Bradycardia With a Pulse</small></div></div>
+          <ol class="acls-steps">
+            <li><b>確認臨床相關性：</b>緩脈通常 &lt;50/min；評估是否造成低血壓、急性意識改變、休克、缺血性胸痛或急性心衰竭。</li>
+            <li><b>無心肺灌流障礙：</b>支持 ABC、需要時給氧、取得 12 導程、觀察並治療原因。</li>
+            <li><b>持續有灌流障礙：</b>Atropine 1 mg IV bolus，每 3–5 分鐘重複，總量最多 3 mg。</li>
+            <li><b>Atropine 無效：</b>經皮節律器及／或 Dopamine、Epinephrine 輸注；考慮專家會診與經靜脈節律器。</li>
+          </ol>
+          <div class="acls-branch-grid single">
+            <div><b>升壓／增心率輸注</b><span>Dopamine 5–20 mcg/kg/min，依反應調整並緩慢減量。Epinephrine 2–10 mcg/min，依反應調整。</span></div>
+            <div><b>優先尋找原因</b><span>心肌缺血／梗塞、低血氧、電解質異常（如高血鉀）、β 阻斷劑／鈣離子阻斷劑／Digoxin 等藥物或毒物。</span></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="acls-rhythm-section">
+        <div class="acls-section-heading"><h3>心律對應處置重點</h3><span>同一波形會因「有無脈搏」及「是否穩定」而走不同流程</span></div>
+        <div class="acls-rhythm-grid">
+          <article><h4>PSVT／規則窄 QRS</h4><p><b>穩定：</b>迷走刺激 → Adenosine。<br><b>不穩定：</b>同步整流。</p></article>
+          <article><h4>AF／AFL</h4><p><b>穩定：</b>控制心室率、評估誘因與血栓／抗凝風險並會診。<br><b>不穩定：</b>同步整流。</p></article>
+          <article><h4>單形性 VT（有脈）</h4><p><b>穩定：</b>抗心律不整輸注與會診；僅規則單形性可考慮 Adenosine。<br><b>不穩定：</b>同步整流。</p></article>
+          <article class="critical"><h4>TdP／多形性 VT</h4><p>矯正 QT 延長原因與電解質，TdP 依流程給 Magnesium。無脈或不穩定多形性 VT 以非同步去顫處置。</p></article>
+          <article class="critical"><h4>VF／無脈 VT</h4><p>立即高品質 CPR、儘快去顫。Epinephrine 1 mg IV/IO 每 3–5 分鐘；頑固 VF/pVT 可考慮 Amiodarone 300 mg、再 150 mg，或 Lidocaine，並處理可逆原因。</p></article>
+          <article><h4>竇性緩脈／一度 AVB</h4><p>無症狀通常監測並治療原因；若緩脈造成心肺灌流障礙，進入症狀性緩脈流程。</p></article>
+          <article><h4>Mobitz I</h4><p>評估症狀及原因；有灌流障礙時依緩脈流程處置，持續監測是否惡化。</p></article>
+          <article class="warning"><h4>Mobitz II／三度 AVB</h4><p>高風險阻滯，及早貼節律器貼片、準備經皮節律；Atropine 可能無效，考慮 Dopamine／Epinephrine 與經靜脈節律。</p></article>
+          <article class="critical"><h4>PEA／Asystole</h4><p>不可去顫。立即 CPR，Epinephrine 1 mg IV/IO 每 3–5 分鐘，持續尋找及治療 Hs &amp; Ts；PEA 必須由「有電氣活動但無脈搏」臨床確認。</p></article>
+        </div>
+      </div>
+
+      <div class="acls-reference-note">
+        <b>版本與來源：</b>依資料夾內 2025 ACLS 教材及 AHA 2025 成人頻脈、緩脈演算法整理。
+        <a href="https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/algorithms/" target="_blank" rel="noopener">AHA 2025 Algorithms ↗</a>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         模組五：上傳分析
+    ══════════════════════════════════════════ -->
+    <section id="panel-upload" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-upload">
+      <div class="section-header">
+        <h2>🤖 AI STEMI 教學初篩</h2>
+        <p>上傳完整 12 導程心電圖，由視覺模型檢查疑似 ST 上升導程，並整理可能梗塞壁別與相關血管</p>
+      </div>
+
+      <div class="card">
+        <div class="upload-zone" id="upload-zone">
+          <input type="file" id="ecg-file-input" accept="image/*" aria-label="上傳心電圖圖檔">
+          <div class="upload-icon">🖼️</div>
+          <div class="upload-text">點擊或拖曳圖片至此處</div>
+          <div class="upload-sub">支援 JPG、PNG、WebP，檔案上限 10 MB</div>
+        </div>
+
+        <div class="preview-container" id="preview-container">
+          <canvas id="ecg-canvas-preview" aria-label="上傳圖片預覽"></canvas>
+          <div class="scan-laser" id="scan-laser"></div>
+        </div>
+
+        <div class="upload-interactive-panel ai-screening-panel" id="upload-interactive-panel" style="display:none;">
+          <div class="card-title"><span class="icon">🧠</span> AI 初篩必要資料</div>
+          <div class="patient-info-row">
+            <label style="font-size: 0.82rem; color: var(--text-secondary); display: flex; align-items: center; gap: 0.4rem;">
+              <span>👤 患者性別：</span>
+              <select id="patient-gender" style="background: var(--bg-surface); border: 1px solid var(--border); border-radius: 4px; color: var(--text-primary); padding: 0.2rem 0.5rem; font-family: var(--font-main); font-size: 0.8rem; cursor: pointer;">
+                <option value="male">🚹 男性</option>
+                <option value="female">🚺 女性</option>
+              </select>
+            </label>
+            <label style="font-size: 0.82rem; color: var(--text-secondary); display: flex; align-items: center; gap: 0.4rem;">
+              <span>🎂 患者年齡：</span>
+              <select id="patient-age" style="background: var(--bg-surface); border: 1px solid var(--border); border-radius: 4px; color: var(--text-primary); padding: 0.2rem 0.5rem; font-family: var(--font-main); font-size: 0.8rem; cursor: pointer;">
+                <option value="above40">👴 40 歲或以上 (≥ 40)</option>
+                <option value="below40">👦 40 歲以下 (< 40)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="ai-upload-checks">
+            <span>✓ 完整 12 導程</span><span>✓ 校正訊號可見</span><span>✓ 圖片端正清晰</span><span>✓ 不含病人識別資料</span>
+          </div>
+        </div>
+
+        <div style="text-align:center;margin-top:0.75rem;">
+          <button class="btn btn-primary" id="analyze-btn">🤖 開始 AI STEMI 初篩</button>
+        </div>
+
+        <div class="analysis-result" id="analysis-result">
+          <div class="result-title" id="result-title"></div>
+          <div class="result-body" id="result-body"></div>
+          <div class="result-status-icon" id="result-status-icon" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- 提示說明 -->
+      <div class="card">
+        <div class="card-title"><span class="icon">💡</span> AI 教學初篩說明</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;">
+          <li style="font-size:0.84rem;color:var(--text-secondary);display:flex;gap:0.5rem;">
+            <span style="color:var(--ecg-red);">●</span>
+            AI 會分析圖片內容，但結果僅分為「疑似 STEMI」「未達典型條件」及「無法判讀」，不會宣稱確診。
+          </li>
+          <li style="font-size:0.84rem;color:var(--text-secondary);display:flex;gap:0.5rem;">
+            <span style="color:var(--ecg-yellow);">●</span>
+            請先確認校正訊號、走紙速度、增益與基線，再量測 J 點的 ST 偏移。
+          </li>
+          <li style="font-size:0.84rem;color:var(--text-secondary);display:flex;gap:0.5rem;">
+            <span style="color:var(--ecg-green);">●</span>
+            未達 STEMI 門檻不等於正常，也不能排除急性冠心症；應結合症狀與連續心電圖。
+          </li>
+          <li style="font-size:0.84rem;color:var(--text-secondary);display:flex;gap:0.5rem;">
+            <span style="color:var(--text-muted);">●</span>
+            本頁僅供訓練，不可取代原始 ECG 訊號、醫師判讀、在地 EMS 醫療指導或臨床處置規範。
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 燈箱 Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="圖片燈箱">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" id="lightbox-close" aria-label="關閉燈箱">✕</button>
+      <img class="lightbox-img" id="lightbox-img" src="" alt="放大圖片">
+    </div>
+  </div>
+
+  <script src="app.js?v=34"></script>
+</body>
+</html>

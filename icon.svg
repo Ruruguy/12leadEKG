@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">12 導程心電圖教學平台</title>
+  <rect width="512" height="512" rx="112" fill="#080d1a"/>
+  <path d="M52 270h76l28-68 48 142 54-214 48 174 30-72 28 38h96" fill="none" stroke="#00ff88" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="256" y="438" fill="#00cfff" font-family="Arial, sans-serif" font-size="82" font-weight="700" text-anchor="middle">12 ECG</text>
+</svg>

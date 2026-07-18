@@ -1,0 +1,17 @@
+{
+  "short_name": "12導程訓練",
+  "name": "12導程心電圖教學平台",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "type": "image/svg+xml",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "./index.html",
+  "background_color": "#080D1A",
+  "theme_color": "#080D1A",
+  "display": "standalone",
+  "orientation": "portrait"
+}

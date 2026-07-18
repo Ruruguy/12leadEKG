@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" role="img" aria-labelledby="title desc">
+  <title id="title">標準肢端電極全身定位圖</title>
+  <desc id="desc">正面全身人體輪廓，供 RA、LA、RL、LL 電極拖曳練習</desc>
+  <defs><radialGradient id="bg"><stop stop-color="#183a58"/><stop offset="1" stop-color="#071321"/></radialGradient><linearGradient id="body" x2="1" y2="1"><stop stop-color="#d8b091"/><stop offset="1" stop-color="#a87558"/></linearGradient></defs>
+  <rect width="900" height="1100" rx="34" fill="url(#bg)"/>
+  <circle cx="450" cy="120" r="78" fill="url(#body)"/>
+  <path d="M380 190Q330 225 320 330L330 590L385 700L365 1030H435L450 710L465 1030H535L515 700L570 590L580 330Q570 225 520 190Z" fill="url(#body)" stroke="#f2d1b9" stroke-width="5"/>
+  <path d="M335 245L245 320L155 600M565 245L655 320L745 600" fill="none" stroke="url(#body)" stroke-width="62" stroke-linecap="round"/>
+  <path d="M155 600L125 690M745 600L775 690" fill="none" stroke="url(#body)" stroke-width="45" stroke-linecap="round"/>
+  <path d="M400 1015L390 1070M500 1015L510 1070" stroke="url(#body)" stroke-width="70" stroke-linecap="round"/>
+  <path d="M450 210V680" stroke="#80523f" stroke-width="4" opacity=".35"/>
+  <text x="450" y="1065" text-anchor="middle" fill="#b9d2e7" font-family="sans-serif" font-size="24" letter-spacing="3">STANDARD LIMB ELECTRODES</text>
+</svg>
